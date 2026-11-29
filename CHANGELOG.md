@@ -1,7 +1,16 @@
 # Changelog
 
-## Unreleased
+## 1.3.3 — 2026-11-29
 
+### Security (dependency and CI audit, 2026-11-29)
+- **k6 2.4.0** everywhere k6 is pinned (dev container, CI, Azure DevOps template and demo, docs): 2.3.0 bundles Brotli (CVE-2026-111497, on the CISA known-exploited list; GO-2026-6888), `klauspost/compress` (GO-2026-6865) and a Go toolchain with TLS and HTTP/2 client fixes missing, which a hostile or compromised load-test target can trigger through its responses. A test now fails if the k6 pins drift apart or fall below 2.4.0.
+- Node.js: 18 stays the minimum (the scripts still run there), but README, llms.txt, CONTRIBUTING, SECURITY and the Azure guide now say plainly that 18 and 20 are end-of-life and unpatched; use 22.23.5+ or 24.22.3+. CI runs the unit tests on 18, 22 and 24.
+- CI actions moved to current majors (checkout v7.0.1, setup-node v7.1.0, setup-python v7.1.0, upload-artifact v7.0.2, setup-k6-action v1.3.0), still pinned by commit SHA; every checkout sets `persist-credentials: false`; a test checks both. The CI snippet in docs/MORE.md shows SHA-pinned lines.
+- Python test dependencies for the Azure check are fully pinned with hashes (`tests/azure/requirements-ci.txt`, `pip install --require-hashes`); the emulator's `jmespath` is pinned.
+- Dev container base image pinned by digest.
+- Docs: Claude Code 2.1.179 or newer (CVE-2026-86063, plugin pinning bypass); the built-in InfluxDB and Prometheus remote-write outputs are deprecated in k6 2.4.0 (still work; `--out opentelemetry` is the replacement).
+
+### Changed
 - GitHub community files: code of conduct, contributing guide, security policy, accessibility statement, issue templates (bug, feature, accessibility) and a pull request template.
 - README: a Family section linking [logs2k6](https://github.com/talikbaku/logs2k6) and [api-dead-ends](https://github.com/talikbaku/api-dead-ends); headings without emoji (screen readers read them aloud); badges with meaningful alt text and a Node badge; Node 22+ recommended.
 

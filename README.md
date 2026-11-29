@@ -18,7 +18,7 @@ It checks the prerequisites, installs the plugin and sets it up:
 
 ```text
 Set up curl2k6 for me (https://github.com/talikbaku/curl2k6) — a Claude Code plugin that turns a curl into a k6 load test, runs it, writes a report and checks for regressions against the previous run.
-1. Check that k6 and Node.js >= 18 are installed; tell me how to install what's missing.
+1. Check that k6 (2.4.0+) and Node.js >= 18 are installed (recommend Node 22.23.5+ or 24.22.3+: 18 and 20 are end-of-life); tell me how to install what's missing.
 2. Install the plugin: /plugin marketplace add talikbaku/curl2k6 then /plugin install curl2k6@curl2k6
 3. Run /curl2k6 init in my test repo and ask me the setup questions in one block.
 4. Then I'll give you a curl.
@@ -50,7 +50,7 @@ flowchart LR
 /plugin install curl2k6@curl2k6
 ```
 
-Needs [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) and Node.js ≥ 18 (22+ recommended).
+Needs [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) (2.4.0 or newer) and Node.js ≥ 18. Node.js 18 and 20 work but are end-of-life and unpatched; use Node 22.23.5+ or 24.22.3+. Claude Code 2.1.179 or newer (earlier versions have a plugin-pinning bug, CVE-2026-86063).
 
 ## Use
 
@@ -100,7 +100,7 @@ Tools for QA from real traffic, each standalone:
 
 ## More
 
-**Status:** v1.3.2. Verified locally and on Azure DevOps; other CIs are driven through your existing pipeline. Submitted to the Claude Code plugin directory.
+**Status:** v1.3.3. Verified locally and on Azure DevOps; other CIs are driven through your existing pipeline. Submitted to the Claude Code plugin directory.
 
 - [docs/MORE.md](docs/MORE.md): input formats, profiles, limits, CI gate without Claude, comparison with other tools
 - [docs/GUIDE.md](docs/GUIDE.md): the full flow, step by step

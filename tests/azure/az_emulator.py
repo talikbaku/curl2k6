@@ -3,7 +3,7 @@
 # NOT Azure: no queues, approvals, remote checkout or real agents — it runs the YAML in the current
 # directory. Use it to test the skill's decisions (create/run/poll/download), then do one real run.
 # Usage: put a wrapper named `az` on PATH that runs this file; set AZSHIM_AZRUN=<path to azrun.py>,
-#        optionally AZSHIM_STATE / AZSHIM_LOG. Needs: pip install jmespath pyyaml
+#        optionally AZSHIM_STATE / AZSHIM_LOG. Needs: pip install jmespath==1.0.1 pyyaml==6.0.2
 import json, os, sys, subprocess, time, shutil, jmespath, datetime
 STATE = os.environ.get('AZSHIM_STATE', '/tmp/azshim-state.json')
 LOG = os.environ.get('AZSHIM_LOG', '/tmp/azshim-calls.log')

@@ -16,7 +16,14 @@ Supported versions: the latest release. Fixes go into a new release; there are n
 
 ## Recommendations for users
 
-- Use Node.js 22 or 24 (Node 18 and 20 are end-of-life).
+- Use Node.js 22.23.5+ or 24.22.3+. Node 18 and 20 still run the scripts but are end-of-life and get no security fixes (for example CVE-2026-111497, on the CISA known-exploited list).
+- Use k6 2.4.0 or newer (2.3.0 bundles Brotli and compression libraries with known flaws a hostile target can trigger).
+- Use Claude Code 2.1.179 or newer (CVE-2026-86063, plugin pinning bypass).
 - Use a dedicated test token with the least access the test needs.
 - Point load tests at staging; production only with the service owner's agreement.
 - Delete HAR exports after picking the request: they hold live cookies and tokens.
+
+## Reviews
+
+- 2026-11-29: dependency and CI audit of the whole repository (advisories published 2026-08-29 to 2026-11-29 matched to the stack, plus older known-exploited ones; OSV, GitHub advisories, CISA KEV, EPSS). The plugin's scripts were not affected (no compression, DNS, TLS or outbound HTTP). Fixed in 1.3.3: k6 2.3.0 → 2.4.0 (vulnerable Brotli/compression and Go TLS/HTTP/2 client in the bundled binary, reachable through a hostile target's responses), CI actions on current majors pinned by SHA without persisted credentials, hashed Python test dependencies, dev container image pinned by digest, clearer Node and Claude Code minimums. No secrets in the repository or its history (the JWT-looking string in `tests/request-from.test.mjs` is a synthetic fixture).
+- Earlier reviews are listed in the [CHANGELOG](CHANGELOG.md) (1.2.x and 1.3.x security entries).

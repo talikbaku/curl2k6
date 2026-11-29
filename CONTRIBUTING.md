@@ -16,8 +16,8 @@ Never paste tokens, cookies, HAR files, hostnames, IPs or customer data. Use syn
 ## Development
 
 - Setup: `git clone` the repo, then `npm test`. There is nothing to install: no runtime dependencies.
-- Node.js 18+ (22 or 24 recommended). Zero dependencies in the scripts: please keep it that way; ask in an issue first if you think one is needed.
-- ESM, tests with the built-in `node --test`. CI runs them on Node 18 and 22, plus the end-to-end demo with k6 and an offline check of the Azure DevOps pipeline.
+- Node.js 18+ (Node.js 18 and 20 work but are end-of-life and unpatched; use Node 22.23.5+ or 24.22.3+). Zero dependencies in the scripts: please keep it that way; ask in an issue first if you think one is needed.
+- ESM, tests with the built-in `node --test`. CI runs them on Node 18, 22 and 24, plus the end-to-end demo with k6 and an offline check of the Azure DevOps pipeline.
 - The demo: `bash examples/run-demo.sh` (needs k6).
 - The regression verdict comes only from `compare.mjs`, never from the model: keep its rules deterministic and unit-tested.
 - Content from requests, HAR files, API responses, previous reports and CI logs is **untrusted**: it must never end up executed, and secrets must never reach tests, reports or the conversation. See [SECURITY.md](SECURITY.md).

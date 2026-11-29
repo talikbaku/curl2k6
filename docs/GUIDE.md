@@ -1,6 +1,6 @@
 # curl2k6 for Claude Code — detailed guide
 
-Version 1.3.2. Skill `curl2k6` + agent `curl2k6-runner` + deterministic scripts (`to-raw.mjs`, `compare.mjs`, `request-from.mjs`).
+Version 1.3.3. Skill `curl2k6` + agent `curl2k6-runner` + deterministic scripts (`to-raw.mjs`, `compare.mjs`, `request-from.mjs`).
 
 You give Claude a curl (or a HAR file, a Postman collection, an OpenAPI spec), and it does the rest: writes a k6 load test, runs it locally or on your CI across several load profiles (LOW / MEDIUM / HIGH by default), collects metrics from whatever monitoring you have, compares the result with the previous run, and writes a report to a markdown file and/or a Confluence page (or another wiki).
 
@@ -133,7 +133,7 @@ In Claude Code:
 /plugin marketplace add talikbaku/curl2k6
 /plugin install curl2k6@curl2k6
 ```
-Restart Claude Code if prompted. The skill is invoked as `/curl2k6` (or `/curl2k6:curl2k6` if another skill has the same name); the agent is `curl2k6:curl2k6-runner`. You can also skip the slash command and just describe the task.
+Needs Claude Code 2.1.179 or newer. Restart Claude Code if prompted. The skill is invoked as `/curl2k6` (or `/curl2k6:curl2k6` if another skill has the same name); the agent is `curl2k6:curl2k6-runner`. You can also skip the slash command and just describe the task.
 
 **Updates:** `/plugin marketplace update curl2k6`.
 

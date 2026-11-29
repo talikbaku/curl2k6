@@ -1,6 +1,6 @@
 # Azure DevOps tests (offline)
 
-No Azure account needed. Python dependencies: `pip install jsonschema pyyaml jmespath`. Three levels:
+No Azure account needed. Python dependencies: `pip install --require-hashes -r tests/azure/requirements-ci.txt` plus `pip install jmespath==1.0.1` for the emulator. Three levels:
 
 1. **Schema** — both pipelines against Microsoft's official Azure Pipelines schema:
    ```bash

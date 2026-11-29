@@ -26,7 +26,7 @@ Layer A gives whole-run aggregates only (no time series). That is enough for a p
 
 ### B1. Prometheus or Prometheus-compatible (Prometheus, VictoriaMetrics, Thanos, Mimir, Cortex)
 
-- Getting k6 metrics in: `k6 run --out experimental-prometheus-rw` with `K6_PROMETHEUS_RW_SERVER_URL=<remote-write URL>` and `K6_PROMETHEUS_RW_TREND_STATS=p(95),p(99),max`. VictoriaMetrics accepts remote write at `/api/v1/write`.
+- Getting k6 metrics in (k6 2.4.0 deprecates this built-in output ahead of k6 v3 and logs a warning; it still works — `--out opentelemetry` is the replacement): `k6 run --out experimental-prometheus-rw` with `K6_PROMETHEUS_RW_SERVER_URL=<remote-write URL>` and `K6_PROMETHEUS_RW_TREND_STATS=p(95),p(99),max`. VictoriaMetrics accepts remote write at `/api/v1/write`.
 - Names: prefix `k6_`, trends become `k6_<metric>_p95` etc. (gauges per flush — fine for time series, not a whole-run aggregate; take aggregates from Layer A).
 - Query: `GET <url>/api/v1/query_range?query=<promql>&start=<unix>&end=<unix>&step=15s`.
 - Probe: `GET <url>/api/v1/label/__name__/values` and grep `k6_`.
@@ -80,7 +80,7 @@ Usually holds **logs** (service access logs, ingress logs), not k6 metrics.
 
 ### B5. InfluxDB
 
-- Getting k6 metrics in: `k6 run --out influxdb=http://<host>:8086/<db>` (InfluxDB 1.x; for 2.x use the xk6-output-influxdb extension).
+- Getting k6 metrics in (deprecated in k6 2.4.0 ahead of k6 v3, still works; consider `--out opentelemetry`): `k6 run --out influxdb=http://<host>:8086/<db>` (InfluxDB 1.x; for 2.x use the xk6-output-influxdb extension).
 - InfluxQL: `SELECT percentile("value",95) FROM "http_req_duration" WHERE time >= '<start>' AND time <= '<end>' GROUP BY time(15s)`.
 
 ### B6. Anything else / nothing
