@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- GitHub community files: code of conduct, contributing guide, security policy, accessibility statement, issue templates (bug, feature, accessibility) and a pull request template.
+- README: a Family section linking [logs2k6](https://github.com/talikbaku/logs2k6) and [api-dead-ends](https://github.com/talikbaku/api-dead-ends); headings without emoji (screen readers read them aloud); badges with meaningful alt text and a Node badge; Node 22+ recommended.
+
 ## 1.3.2 — 2026-10-17
 
 ### Changed

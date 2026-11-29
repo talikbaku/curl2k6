@@ -20,3 +20,7 @@
 ## Docs
 - Details: https://github.com/talikbaku/curl2k6/blob/main/docs/MORE.md
 - Full guide: https://github.com/talikbaku/curl2k6/blob/main/docs/GUIDE.md
+
+## Related tools
+- logs2k6 (production traffic -> k6 load test with the real mix): https://github.com/talikbaku/logs2k6
+- api-dead-ends (OpenAPI spec vs real traffic; npm `api-dead-ends`): https://github.com/talikbaku/api-dead-ends

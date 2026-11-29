@@ -1,9 +1,10 @@
 # curl2k6
 
-[![test](https://github.com/talikbaku/curl2k6/actions/workflows/test.yml/badge.svg)](https://github.com/talikbaku/curl2k6/actions/workflows/test.yml)
-[![release](https://img.shields.io/github/v/release/talikbaku/curl2k6)](https://github.com/talikbaku/curl2k6/releases)
-[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](#-install)
-![license](https://img.shields.io/badge/license-MIT-blue)
+[![Tests status](https://github.com/talikbaku/curl2k6/actions/workflows/test.yml/badge.svg)](https://github.com/talikbaku/curl2k6/actions/workflows/test.yml)
+[![Latest release](https://img.shields.io/github/v/release/talikbaku/curl2k6)](https://github.com/talikbaku/curl2k6/releases)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](#install)
+![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18-339933)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
 **Paste a curl → get a k6 load test, a report, and a computed answer to "did this release get slower?"**
 
@@ -11,7 +12,7 @@ A Claude Code plugin for QA and performance engineers.
 
 <img src="docs/media/claude-session.gif" width="600" alt="Claude Code re-runs a load test after a release and flags the regression">
 
-## 🤖 Don't want to read? Copy this into Claude Code
+## Don't want to read? Copy this into Claude Code
 
 It checks the prerequisites, installs the plugin and sets it up:
 
@@ -24,7 +25,7 @@ Set up curl2k6 for me (https://github.com/talikbaku/curl2k6) — a Claude Code p
 Short docs: https://github.com/talikbaku/curl2k6/blob/main/llms.txt
 ```
 
-## 🤔 Why not just ask Claude for a k6 script?
+## Why not just ask Claude for a k6 script?
 
 - **The verdict is computed.** `compare.mjs` applies fixed, unit-tested rules (p95 worse by >20%, success rate down by >1 pp), not an LLM's opinion.
 - **No false alarms.** A different environment or load is reported as "not like-for-like", never as a regression.
@@ -42,16 +43,16 @@ flowchart LR
   rep -. "next release" .-> run
 ```
 
-## 🚀 Install
+## Install
 
 ```
 /plugin marketplace add talikbaku/curl2k6
 /plugin install curl2k6@curl2k6
 ```
 
-Needs [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) and Node.js ≥ 18.
+Needs [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) and Node.js ≥ 18 (22+ recommended).
 
-## ▶️ Use
+## Use
 
 ```
 /curl2k6 curl -H 'Authorization: Bearer <TOKEN>' https://api.stage.example.com/v2/items
@@ -63,7 +64,7 @@ Needs [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) and Node.js �
 
 What it learns along the way (IP allowlists, caches, root causes) goes to `CURL2K6-FACTS.md`.
 
-## 📊 What you get
+## What you get
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/p95-dark.png">
@@ -74,12 +75,12 @@ What it learns along the way (IP allowlists, caches, root causes) goes to `CURL2
 
 Full examples: [baseline report](examples/reports/items-api-2026-10-09-local-baseline.md) · [regression report](examples/reports/items-api-2026-10-09-local-regression.md)
 
-## 🛡️ Safe by default
+## Safe by default
 
 - **Secrets:** never written to tests, commits or reports. HAR / Postman imports swap them for env vars before Claude sees them.
 - **Production:** every run needs your explicit OK, one profile at a time.
 
-## 🧪 Try the demo (2 min)
+## Try the demo (2 min)
 
 Needs k6 and Node.js ≥ 18, or nothing at all in [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/talikbaku/curl2k6?quickstart=1)
 
@@ -89,13 +90,21 @@ git clone https://github.com/talikbaku/curl2k6.git && cd curl2k6 && bash example
 
 <img src="docs/media/demo.gif" width="600" alt="run-demo.sh: baseline, simulated bad release, regression verdict">
 
-## 📚 More
+## Family
+
+Tools for QA from real traffic, each standalone:
+
+- **curl2k6** — one curl → a k6 performance regression check
+- [logs2k6](https://github.com/talikbaku/logs2k6) — a day of production traffic → a k6 load test with the real endpoint mix and peak rate
+- [api-dead-ends](https://github.com/talikbaku/api-dead-ends) — the same traffic vs your OpenAPI spec: endpoints that fail, are never called or are undocumented ([npm](https://www.npmjs.com/package/api-dead-ends))
+
+## More
 
 **Status:** v1.3.2. Verified locally and on Azure DevOps; other CIs are driven through your existing pipeline. Submitted to the Claude Code plugin directory.
 
 - [docs/MORE.md](docs/MORE.md): input formats, profiles, limits, CI gate without Claude, comparison with other tools
 - [docs/GUIDE.md](docs/GUIDE.md): the full flow, step by step
-- [CHANGELOG.md](CHANGELOG.md) · `npm test` for development
+- [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [PRIVACY.md](PRIVACY.md) · [ACCESSIBILITY.md](ACCESSIBILITY.md) · `npm test` for development
 
 **Useful? ⭐ Star the repo** and tell us which CI template you want next in [Discussions](https://github.com/talikbaku/curl2k6/discussions).
 
