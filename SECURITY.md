@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please do not open a public issue. Report it privately through [GitHub security advisories](https://github.com/talikbaku/curl2k6/security/advisories/new) (visible only to the maintainer). You should get an answer within a week. Include what you did, what happened and, if you can, a minimal synthetic example.
+Please do not open a public issue. Report it privately through [GitHub security advisories](https://github.com/talikbaku/curl2k6/security/advisories/new) (visible only to the maintainer) or e-mail security@talik.dev. You should get an answer within a week. Include what you did, what happened and, if you can, a minimal synthetic example.
 
 Supported versions: the latest release. Fixes go into a new release; there are no backports.
 
