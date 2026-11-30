@@ -95,8 +95,8 @@ git clone https://github.com/talikbaku/curl2k6.git && cd curl2k6 && bash example
 Tools for QA from real traffic, each standalone:
 
 - **curl2k6** — one curl → a k6 performance regression check
-- [logs2k6](https://github.com/talikbaku/logs2k6) — a day of production traffic → a k6 load test with the real endpoint mix and peak rate
-- [api-dead-ends](https://github.com/talikbaku/api-dead-ends) — the same traffic vs your OpenAPI spec: endpoints that fail, are never called or are undocumented ([npm](https://www.npmjs.com/package/api-dead-ends))
+- [logs2k6](https://github.com/talikbaku/logs2k6) — a day of production traffic → a k6 load test with the real endpoint mix and peak rate ([npm](https://www.npmjs.com/package/logs2k6))
+- [api-dead-ends](https://github.com/talikbaku/api-dead-ends) — the same traffic vs your OpenAPI spec: endpoints that fail or spike, are never called, undocumented (shadow) or deprecated but still used ([npm](https://www.npmjs.com/package/api-dead-ends))
 
 ## More
 
