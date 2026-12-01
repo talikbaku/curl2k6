@@ -10,6 +10,8 @@
 
 A Claude Code plugin for QA and performance engineers.
 
+**Website:** [talik.dev/curl2k6](https://talik.dev/curl2k6/)
+
 <img src="docs/media/claude-session.gif" width="600" alt="Claude Code re-runs a load test after a release and flags the regression">
 
 ## Don't want to read? Copy this into Claude Code
@@ -94,8 +96,8 @@ git clone https://github.com/talikbaku/curl2k6.git && cd curl2k6 && bash example
 
 Tools for QA from real traffic, each standalone. All of them on [talik.dev](https://talik.dev/):
 
-- **curl2k6** — a curl, HAR file, Postman collection or OpenAPI spec → a k6 load test and a regression check
-- [logs2k6](https://github.com/talikbaku/logs2k6) — a day of production traffic → a k6 load test with the real endpoint mix and peak rate ([npm](https://www.npmjs.com/package/logs2k6))
+- **curl2k6** — a curl, HAR file, Postman collection or OpenAPI spec → a k6 load test and a regression check ([site](https://talik.dev/curl2k6/))
+- [logs2k6](https://github.com/talikbaku/logs2k6) — a day of production traffic → a k6 load test with the real endpoint mix and peak rate ([site](https://talik.dev/logs2k6/) · [npm](https://www.npmjs.com/package/logs2k6))
 - [api-dead-ends](https://github.com/talikbaku/api-dead-ends) — the same traffic vs your OpenAPI spec: endpoints that fail or spike, are never called, undocumented (shadow) or deprecated but still used ([site](https://talik.dev/api-dead-ends/) · [npm](https://www.npmjs.com/package/api-dead-ends))
 
 ## More
