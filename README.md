@@ -5,6 +5,7 @@
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](#install)
 ![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18-339933)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+[![Sponsor](https://img.shields.io/badge/sponsor-%E2%99%A5-db61a2)](https://github.com/sponsors/talikbaku)
 
 **Paste a curl → get a k6 load test, a report, and a computed answer to "did this release get slower?"**
 
@@ -53,6 +54,8 @@ flowchart LR
 ```
 
 Needs [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) (2.4.0 or newer) and Node.js ≥ 18. Node.js 18 and 20 work but are end-of-life and unpatched; use Node 22.23.5+ or 24.22.3+. Claude Code 2.1.179 or newer (earlier versions have a plugin-pinning bug, CVE-2026-86063).
+
+**♥ Useful? [Sponsor it on GitHub](https://github.com/sponsors/talikbaku)**: monthly or one-time, it pays for fixes and new sources.
 
 ## Use
 
